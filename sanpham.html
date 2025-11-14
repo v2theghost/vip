@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sản Phẩm - TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6bdeff;
+      --accent2:#ff6b6b;
+      --accent3:#ffe56b;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --font:"Inter",system-ui;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:var(--font);
+      background:linear-gradient(180deg,#071023 0%,#071021 60%,#04122b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      padding:40px 20px;
+    }
+
+    h1{
+      font-size:32px;
+      text-align:center;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:gradientText 6s ease infinite;
+      margin-bottom:40px;
+    }
+
+    @keyframes gradientText{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .product-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      text-align:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.6);
+      transition:all 0.3s ease;
+    }
+
+    .product-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(107,222,255,0.3),0 0 35px rgba(255,107,107,0.3);
+    }
+
+    .product-card img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:12px;
+      margin-bottom:12px;
+    }
+
+    .product-card h3{
+      font-size:20px;
+      margin-bottom:6px;
+    }
+
+    .product-card p{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+
+    .product-card .btn{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      padding:10px 14px;
+      border-radius:12px;
+      color:#041022;
+      font-weight:700;
+      text-decoration:none;
+      transition:all .3s ease;
+      display:inline-block;
+    }
+    .product-card .btn:hover{
+      transform:scale(1.06);
+      filter:brightness(1.2);
+    }
+
+    footer{
+      margin-top:40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📦 Sản Phẩm Hiện Có</h1>
+
+  <div class="container">
+    <div class="product-card">
+      <img src="gemini.webp" alt="Gemini AI Pro">
+      <h3>Gemini AI Pro</h3>
+      <p>Công cụ hỗ trợ AI chuyên nghiệp, tối ưu hóa hiệu suất làm việc.</p>
+      <a class="btn" href="Gemini.html">Xem chi tiết</a>
+    </div>
+
+    <div class="product-card">
+      <img src="CapCut.webp" alt="CapCup Pro">
+      <h3>CapCup Pro</h3>
+      <p>Phần mềm tạo video, chỉnh sửa nội dung nhanh chóng, chất lượng cao.</p>
+      <a class="btn" href="Capcup.html">Xem chi tiết</a>
+    </div>
+
+    <div class="product-card">
+      <img src="ChatGpt.webp" alt="Chat GPT Plus">
+      <h3>Chat GPT Plus</h3>
+      <p>Trí tuệ nhân tạo Chat GPT phiên bản cao cấp, trả lời thông minh, nhanh chóng.</p>
+      <a class="btn" href="ChatGPT.html">Xem chi tiết</a>
+    </div>
+
+    <div class="product-card">
+      <img src="youtube.jpg" alt="YouTube Premium">
+      <h3>YouTube Premium</h3>
+      <p>Xem video không quảng cáo, tải về và nghe nhạc nền mọi lúc mọi nơi.</p>
+      <a class="btn" href="Youtube.html">Xem chi tiết</a>
+    </div>
+
+    <div class="product-card">
+      <img src="proxy.jpg" alt="Proxy VN-US">
+      <h3>Proxy VN-US</h3>
+      <p>Duyệt web tốc độ cao, bảo mật, truy cập nội dung quốc tế.</p>
+      <a class="btn" href="Proxy.html">Xem chi tiết</a>
+    </div>
+
+    <div class="product-card">
+      <img src="Netflix.jpg" alt="Netflix Pro">
+      <h3>Netflix Pro</h3>
+      <p>Xem phim, series và show TV chất lượng cao, không quảng cáo.</p>
+      <a class="btn" href="Netflix.html">Xem chi tiết</a>
+    </div>
+  </div>
+
+  <footer>© 2025 TheGhost | Designed by Nguyễn Quốc Duy</footer>
+
+</body>
+</html>

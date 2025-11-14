@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRC Game - TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6bdeff;
+      --accent2:#ff6b6b;
+      --accent3:#ffe56b;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --font:"Inter",system-ui;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:var(--font);
+      background:linear-gradient(180deg,#071023 0%,#071021 60%,#04122b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit;}
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:0;
+      backdrop-filter:blur(6px);
+      background:rgba(11,18,32,0.8);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 24px;
+      border-radius:16px;
+      margin:12px auto;
+      max-width:1100px;
+    }
+    .logo{
+      font-weight:800;
+      font-size:24px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+    nav ul li a{
+      font-weight:600;
+      position:relative;
+      transition:all 0.3s ease;
+    }
+    nav ul li a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      bottom:-2px;
+      left:0;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      transition:width 0.3s ease;
+    }
+    nav ul li a:hover::after{
+      width:100%;
+    }
+    .btn-login{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      padding:8px 14px;
+      border-radius:12px;
+      font-weight:700;
+      color:#041022;
+      transition:all 0.3s ease;
+    }
+    .btn-login:hover{
+      transform:scale(1.05);
+      filter:brightness(1.2);
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
+      padding:40px 24px;
+      max-width:1100px;
+      margin:20px auto;
+    }
+    .hero h1{
+      font-size:36px;
+      line-height:1.2;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:gradientText 6s ease infinite;
+      margin-bottom:20px;
+    }
+    .hero p{
+      color:var(--muted);
+      margin-bottom:20px;
+    }
+    .hero .cta a{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      padding:10px 18px;
+      border-radius:12px;
+      font-weight:700;
+      color:#041022;
+      transition:all 0.3s ease;
+    }
+    .hero .cta a:hover{
+      transform:scale(1.05);
+      filter:brightness(1.2);
+    }
+
+    @keyframes gradientText{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* FEATURES */
+    .features{
+      max-width:1100px;
+      margin:40px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      padding:0 24px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      text-align:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.6);
+      transition:all 0.3s ease;
+    }
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(107,222,255,0.3),0 0 35px rgba(255,107,107,0.3);
+    }
+    .card img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:12px;
+      margin-bottom:12px;
+    }
+    .card h3{
+      font-size:20px;
+      margin-bottom:6px;
+    }
+    .card p{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .card a{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:700;
+      color:#041022;
+      display:inline-block;
+      transition:all 0.3s ease;
+    }
+    .card a:hover{
+      transform:scale(1.05);
+      filter:brightness(1.2);
+    }
+
+    /* BẢNG GIÁ */
+    .pricing{
+      max-width:1100px;
+      margin:40px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+      padding:0 24px;
+    }
+    .pricing .card{
+      background:linear-gradient(120deg,rgba(107,222,255,0.1),rgba(255,107,107,0.1));
+      border:2px solid rgba(255,255,255,0.1);
+    }
+    .pricing .card h4{
+      font-size:18px;
+      margin-bottom:12px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .pricing .card p{
+      font-size:16px;
+      font-weight:700;
+    }
+
+    /* CONTACT & QR */
+    .contact-quick{
+      max-width:1100px;
+      margin:40px auto;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      padding:0 24px;
+    }
+    .contact-quick .card{
+      flex:1;
+      min-width:250px;
+    }
+
+    footer{
+      margin-top:40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      padding-bottom:20px;
+    }
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">TG</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="#features">Tính Năng</a></li>
+        <li><a href="#pricing">Bảng Giá</a></li>
+        <li><a href="#contact">Liên Hệ</a></li>
+      </ul>
+    </nav>
+    <a class="btn-login" href="#">The Ghost</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>SRC Game - NRO</h1>
+      <p>Chuyên cung cấp các dịch vụ hỗ trợ game NRO, giúp trải nghiệm nhanh hơn, tiện lợi hơn và an toàn.</p>
+      <div class="cta">
+        <a href="#features">Xem Tính Năng</a>
+        <a href="#pricing">Xem Giá</a>
+      </div>
+    </div>
+    <div>
+      <img src="nro2.png" alt="SRC Game" style="width:100%; border-radius:14px;">
+    </div>
+  </section>
+
+  <!-- TÍNH NĂNG -->
+  <section id="features" class="features">
+    <div class="card">
+      <h3>Hỗ Trợ Setup</h3>
+      <p>Tiết kiệm thời gian</p>
+      <a href="https://www.facebook.com/nguyen.quoc.duy.515067/">Liên Hệ</a>
+    </div>
+    <div class="card">
+      <h3>Code lại SRC</h3>
+      <p>Mua bán vật phẩm, nâng cấp VIP nhanh chóng, an toàn.</p>
+      <a href="https://www.facebook.com/nguyen.quoc.duy.515067/">Liên Hệ</a>
+    </div>
+    <div class="card">
+      <h3>Code Sự Kiện</h3>
+      <p>Mở khóa tính năng đặc biệt giúp game dễ dàng hơn.</p>
+      <a href="https://www.facebook.com/nguyen.quoc.duy.515067/">Liên Hệ</a>
+    </div>
+  </section>
+
+  <!-- BẢNG GIÁ -->
+  <section id="pricing" class="pricing">
+    <div class="card">
+      <h4>SRC</h4>
+      <p>500.000₫</p>
+      <a href="Qr.html">Đặt Hàng</a>
+    </div>
+    <div class="card">
+      <h4>SRC Nhiều Tính Năng</h4>
+      <p>4.000.000₫</p>
+      <a href="Qr.html">Đặt Hàng</a>
+    </div>
+    <div class="card">
+      <h4>SRC Full Doubou</h4>
+      <p>5.000.000₫</p>
+      <a href="Qr.html">Đặt Hàng</a>
+    </div>
+  </section>
+
+  <!-- CONTACT & QR -->
+  <section id="contact" class="contact-quick">
+    <div class="card">
+      <h3>Liên Hệ Hỗ Trợ</h3>
+      <p>📱 ZALO: 0985714702 - Nguyễn Quốc Duy (TheGhost)</p>
+      <p>📧 Email: duynguyenkem20400@gmail.com</p>
+      <a href="https://www.facebook.com/nguyen.quoc.duy.515067/" target="_blank" class="btn-login">Chat Ngay</a>
+    </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 TheGhost | Designed by Nguyễn Quốc Duy
+  </footer>
+
+</body>
+</html>

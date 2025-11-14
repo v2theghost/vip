@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên Hệ Hỗ Trợ - TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6bdeff;
+      --accent2:#ff6b6b;
+      --accent3:#ffe56b;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --font:"Inter",system-ui;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:var(--font);
+      background:linear-gradient(180deg,#071023 0%,#071021 60%,#04122b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      padding:40px 20px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    h1{
+      font-size:32px;
+      text-align:center;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:gradientText 6s ease infinite;
+      margin-bottom:40px;
+    }
+    @keyframes gradientText{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .container{
+      max-width:900px;
+      width:100%;
+      display:grid;
+      gap:30px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.6);
+      transition:all 0.3s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 0 20px rgba(107,222,255,0.3);
+    }
+
+    /* BẢNG 1: THÔNG TIN LIÊN HỆ */
+    .contact-info{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .contact-info p{
+      font-size:16px;
+      line-height:1.6;
+    }
+    .contact-info strong{
+      color:var(--accent3);
+    }
+
+    /* BẢNG 2: FORM HỖ TRỢ */
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      margin-top:10px;
+    }
+    input, textarea{
+      padding:12px 16px;
+      border-radius:10px;
+      border:none;
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      font-size:14px;
+      transition:all 0.3s ease;
+    }
+    input:focus, textarea:focus{
+      outline:none;
+      background:rgba(107,222,255,0.1);
+      box-shadow:0 0 10px rgba(107,222,255,0.5);
+    }
+    textarea{
+      resize:none;
+      min-height:120px;
+    }
+    .btn-submit{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:#041022;
+      font-weight:700;
+      padding:12px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:all 0.3s ease;
+      border:none;
+      font-size:16px;
+    }
+    .btn-submit:hover{
+      transform:scale(1.05);
+      filter:brightness(1.2);
+    }
+
+    footer{
+      margin-top:40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    @media(max-width:600px){
+      .contact-info{
+        font-size:14px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>📩 Liên Hệ Hỗ Trợ</h1>
+
+  <div class="container">
+
+    <!-- BẢNG 1: THÔNG TIN LIÊN HỆ -->
+    <div class="card">
+      <h2>Thông tin liên hệ</h2>
+      <div class="contact-info">
+        <p>📱 ZALO: <strong>0985714702</strong> - Nguyễn Quốc Duy (TheGhost)</p>
+        <p>📧 Email: <strong>duynguyenkem20400@gmail.com</strong></p>
+        <p>⏰ Thời gian hỗ trợ: 8:00 - 22:00 mỗi ngày</p>
+      </div>
+    </div>
+
+    <!-- BẢNG 2: FORM GỬI TIN NHẮN -->
+    <div class="card">
+      <h2>Gửi yêu cầu hỗ trợ</h2>
+      <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Họ và tên" required>
+        <input type="email" name="email" placeholder="Email liên hệ" required>
+        <textarea name="message" placeholder="Nội dung hỗ trợ" required></textarea>
+        <button type="submit" class="btn-submit">Gửi yêu cầu</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>© 2025 TheGhost | Designed by Nguyễn Quốc Duy</footer>
+
+</body>
+</html>

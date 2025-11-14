@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070e1c;
+      --card: #0b152b;
+      --accent1: #00d4ff;
+      --accent2: #ff4b2b;
+      --accent3: #ffe56b;
+      --muted: #a9b3c1;
+      --text: #e8f1fb;
+      --radius: 16px;
+      --max-w: 1100px;
+      --shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+    body {
+      background: linear-gradient(180deg, #030711 0%, #060f23 50%, #09193a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 94%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      margin: 18px 0;
+      position: sticky;
+      top: 10px;
+      z-index: 999;
+      box-shadow: var(--shadow);
+      animation: fadeInDown 1s ease both;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      font-weight: 800; color: #02121a;
+      box-shadow: 0 0 15px rgba(0,212,255,0.4);
+      animation: floatLogo 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatLogo {
+      from { transform: translateY(0); }
+      to { transform: translateY(-4px); }
+    }
+
+    .brand div div:first-child {
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientText 6s ease infinite;
+    }
+
+    @keyframes gradientText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .brand .muted {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeIn 1.5s forwards 0.6s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0%; height: 2px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      transition: width 0.4s ease;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #02121a;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,212,255,0.25);
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      filter: brightness(1.2);
+      background: linear-gradient(90deg, var(--accent2), var(--accent1));
+      box-shadow: 0 0 25px rgba(255,107,107,0.6), 0 0 35px rgba(0,212,255,0.4);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 40px;
+      align-items: center;
+      padding: 40px 0;
+      animation: fadeIn 2s ease both;
+    }
+
+    .hero-left h1 {
+      font-size: 42px;
+      margin: 0 0 16px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientText 6s ease infinite;
+    }
+
+    .hero-left p {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-weight: 500;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #0b1428, #091125);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      color: var(--text);
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 0 25px rgba(0,212,255,0.3), 0 0 30px rgba(255,75,43,0.2);
+      background: linear-gradient(180deg, #0d1a33, #112950);
+    }
+
+    .muted { color: var(--muted); }
+
+    /* GALLERY */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, var(--accent1), var(--accent2), var(--accent3));
+      background-size: 200% 200%;
+      font-weight: 700;
+      color: #041022;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .thumb:hover {
+      background-position: right center;
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,107,107,0.4), 0 0 30px rgba(107,222,255,0.4);
+    }
+
+    /* AUDIO PLAYER */
+    .custom-audio-player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #09162b, #0d2347);
+      border-radius: 40px;
+      padding: 16px 24px;
+      margin: 40px auto;
+      box-shadow: var(--shadow);
+      max-width: 460px;
+      transition: all 0.4s ease;
+    }
+
+    .custom-audio-player:hover {
+      transform: scale(1.03) rotateX(3deg);
+      box-shadow: 0 0 20px rgba(107,222,255,0.5), 0 0 40px rgba(255,107,107,0.3);
+    }
+
+    .btn-audio {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      border: none;
+      color: #041022;
+      font-weight: 800;
+      border-radius: 50%;
+      width: 46px; height: 46px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-audio:hover {
+      transform: scale(1.1) rotate(-8deg);
+      box-shadow: 0 0 20px rgba(107,222,255,0.6);
+    }
+
+    .progress-container {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      background-size: 300%;
+      animation: progressFlow 4s linear infinite;
+    }
+
+    @keyframes progressFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .time {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 26px 0;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">TG</div>
+          <div>
+            <div>TheGhost</div>
+            <div class="muted">Programmer · Code Web Writer</div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="Srcgame.html">SRC Game</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+          </ul>
+        </nav>
+        <a class="btn" href="https://www.facebook.com/nguyen.quoc.duy.515067/">TheGhost</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="kicker"><b><ins>Nguyễn Quốc Duy (TheGhost)</ins></b></div>
+          <h1><b><ins>Programmer · Code Web Writer — Thiết kế & phát triển web hiện đại — nhanh, đẹp, tối ưu</ins></b></h1>
+          <p><b><ins>TheGhost chân thành cảm ơn sự tin tưởng & đồng hành của mọi người</ins></b></p>
+          <div class="cta-row">
+            <a class="btn" href="SRC.html"><b>Dịch Vụ Game</b></a>
+            <a href="#" style="align-self:center;color:var(--muted);font-weight:600">Dịch Vụ Code →</a>
+          </div>
+
+          <div class="features" id="features">
+            <a href="#" class="card"><div><b><ins>SRC (Game NRO)</ins></b></div><div><b>Liên Hệ Trực Tiếp</b></div></a>
+            <a href="#" class="card"><div><b><ins>Dịch Vụ MXH</ins></b></div><div><b>Liên Hệ Trực Tiếp</b></div></a>
+            <a href="#" class="card"><div><b><ins>Công Cụ Hỗ Trợ</ins></b></div><div><b>Liên Hệ Trực Tiếp</b></div></a>
+          </div>
+        </div>
+
+        <div class="phone-mock" style="background:linear-gradient(180deg,#081020,#0a1c38);padding:20px;border-radius:28px;box-shadow:var(--shadow);">
+          <div class="phone-screen" style="height:420px;background:rgba(255,255,255,0.03);border-radius:16px;padding:18px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+              <div style="font-weight:700;">TheGhost Code</div>
+              <div class="muted" style="font-size:12px;">v2.0</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;display:flex;justify-content:space-between;">
+                <div style="font-weight:700;">Thiết Kế Web</div><div class="muted">Code Web Writer</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;display:flex;justify-content:space-between;">
+                <div style="font-weight:700;">Thiết Kế Logo</div><div class="muted">Coder</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;display:flex;justify-content:space-between;">
+                <div style="font-weight:700;">Dạy Làm Code</div><div class="muted">24/7</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <h2 style="text-align:center;margin:20px 0;font-size:24px;">Công Cụ Pro</h2>
+        <div class="grid">
+          <a href="Gemini.html" class="thumb"><b><ins>Gemini AI Pro</ins></b></a>
+          <a href="Capcup.html" class="thumb"><b><ins>CapCup Pro</ins></b></a>
+          <a href="ChatGPT.html" class="thumb"><b><ins>Chat GPT Plus</ins></b></a>
+          <a href="Youtube.html" class="thumb"><b><ins>YouTube Premium</ins></b></a>
+          <a href="Netflix.html" class="thumb"><b><ins>Netflix</ins></b></a>
+          <a href="Proxy.html" class="thumb"><b><ins>Proxy (VN-US)</ins></b></a>
+        </div>
+      </section>
+
+      <div class="custom-audio-player">
+        <audio id="music" src="Maroon 5 - Animals (Lyrics).mp3" autoplay loop></audio>
+        <button id="playPause" class="btn-audio">⏸</button>
+        <div class="progress-container"><div id="progress"></div></div>
+        <span id="time" class="time">0:00 / 3:49</span>
+      </div>
+    </main>
+
+  <footer>© 2025 TheGhost | Designed by Nguyễn Quốc Duy</footer>
+   
+  </div>
+
+  <script>
+    const audio = document.getElementById("music");
+    const playPause = document.getElementById("playPause");
+    const progress = document.getElementById("progress");
+    const container = document.querySelector(".progress-container");
+    const time = document.getElementById("time");
+
+    window.addEventListener("load", () => {
+      audio.play().catch(() => playPause.textContent = "▶");
+    });
+
+    playPause.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play();
+        playPause.textContent = "⏸";
+      } else {
+        audio.pause();
+        playPause.textContent = "▶";
+      }
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      const p = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = `${p}%`;
+      let c = formatTime(audio.currentTime), t = formatTime(audio.duration);
+      if (!isNaN(audio.duration)) time.textContent = `${c} / ${t}`;
+    });
+
+    container.addEventListener("click", e => {
+      const x = e.offsetX, w = container.clientWidth;
+      audio.currentTime = (x / w) * audio.duration;
+    });
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60).toString().padStart(2, "0");
+      return `${m}:${sec}`;
+    }
+  </script>
+
+</body>
+</html>
+
+

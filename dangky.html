@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <script src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng Ký - TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6bdeff;
+      --accent2:#ff6b6b;
+      --accent3:#ffe56b;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --font:"Inter",system-ui;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:var(--font);
+      background:linear-gradient(180deg,#071023 0%,#071021 60%,#04122b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .register-container{
+      background:var(--card);
+      padding:40px 30px;
+      border-radius:var(--radius);
+      box-shadow:0 8px 25px rgba(0,0,0,0.6);
+      width:100%;
+      max-width:450px;
+      text-align:center;
+    }
+
+    .register-container h1{
+      font-size:28px;
+      margin-bottom:20px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .register-container p{
+      color:var(--muted);
+      margin-bottom:30px;
+    }
+
+    .register-container input{
+      width:100%;
+      padding:12px 15px;
+      margin-bottom:20px;
+      border-radius:12px;
+      border:none;
+      background:rgba(255,255,255,0.05);
+      color:#e6eef6;
+      font-size:16px;
+    }
+
+    .register-container input::placeholder{
+      color:var(--muted);
+    }
+
+    .register-container button{
+      width:100%;
+      padding:12px 15px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:#041022;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      transition:all 0.3s ease;
+    }
+
+    .register-container button:hover{
+      transform:scale(1.05);
+      filter:brightness(1.2);
+    }
+
+    .register-footer{
+      margin-top:18px;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .register-footer a{
+      color:var(--accent1);
+      text-decoration:none;
+      transition:all 0.3s ease;
+    }
+    .register-footer a:hover{
+      text-decoration:underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h1>Đăng Ký</h1>
+    <p>Tạo tài khoản để sử dụng dịch vụ của TheGhost</p>
+    <form>
+      <input type="text" placeholder="Tên đăng nhập" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Mật khẩu" required>
+      <input type="password" placeholder="Xác nhận mật khẩu" required>
+      <button type="submit">Đăng Ký</button>
+    </form>
+    <div class="register-footer">
+      Đã có tài khoản? <a href="login.html">Đăng nhập</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thanh Toán - TheGhost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6bdeff;
+      --accent2:#8b6bff;
+      --accent3:#ffe56b;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --font:"Inter",system-ui;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body {
+      font-family:var(--font);
+      background:linear-gradient(180deg,#071023 0%,#0b1120 60%,#04122b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    h1 {
+      font-size:32px;
+      text-align:center;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:gradientText 6s ease infinite;
+      margin-bottom:30px;
+    }
+    @keyframes gradientText {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .container {
+      max-width:900px;
+      width:100%;
+      display:grid;
+      gap:30px;
+    }
+
+    .card {
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 20px rgba(0,0,0,0.6);
+      padding:24px;
+      transition:all 0.3s ease;
+    }
+    .card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 0 20px rgba(107,222,255,0.3);
+    }
+
+    /* BẢNG 1: LƯU Ý */
+    .warning {
+      background:rgba(255,255,255,0.05);
+      padding:16px;
+      border-left:4px solid var(--accent1);
+      border-radius:10px;
+      margin-top:10px;
+    }
+    .warning p {
+      margin:8px 0;
+      line-height:1.6;
+    }
+    .warning strong {
+      color:var(--accent3);
+    }
+
+    /* BẢNG 2: MÃ QR */
+    .qr-box {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      margin-top:10px;
+      gap:10px;
+    }
+    .qr-frame {
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      padding:10px;
+      border-radius:var(--radius);
+      box-shadow:0 0 25px rgba(107,222,255,0.3);
+    }
+    .qr-frame img {
+      width:240px;
+      height:240px;
+      border-radius:10px;
+      display:block;
+    }
+    .qr-text {
+      font-size:15px;
+      color:var(--muted);
+    }
+
+    footer {
+      margin-top:40px;
+      font-size:14px;
+      color:var(--muted);
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💳 Thanh Toán - TheGhost</h1>
+
+  <div class="container">
+
+    <!-- BẢNG 1: NHẮC NHỞ -->
+    <div class="card">
+      <h2>⚠️ Lưu ý trước khi chuyển khoản</h2>
+      <div class="warning">
+        <p>🔹 Vui lòng **kiểm tra kỹ nội dung chuyển khoản** trước khi gửi tiền.</p>
+        <p>🔹 Nội dung chuyển khoản phải ghi đúng cú pháp:  
+          <strong>"ThanhToan - TheGhost - TênDịchVụ"</strong>.</p>
+        <p>🔹 Sau khi chuyển, chụp màn hình giao dịch và gửi lại để được kích hoạt nhanh nhất.</p>
+        <p>🔹 Nếu sai thông tin, hệ thống **sẽ không tự động xác nhận**.</p>
+      </div>
+    </div>
+
+    <!-- BẢNG 2: MÃ QR -->
+    <div class="card">
+      <h2>📱 Mã QR Thanh Toán</h2>
+      <div class="qr-box">
+        <div class="qr-frame">
+          <!-- Thay ảnh QR bên dưới bằng link ảnh QR của bạn -->
+          <img src="https://qr.sepay.vn/img?bank=MBBank&acc=6004012002&template=compact&amount=&des=WebTheGhost" alt="QR Code Thanh Toán">
+        </div>
+        <div class="qr-text">Quét mã bằng ứng dụng ngân hàng để thanh toán nhanh chóng</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>© 2025 TheGhost | Designed by Nguyễn Quốc Duy</footer>
+
+</body>
+</html>
